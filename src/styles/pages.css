@@ -1,0 +1,300 @@
+/* =========================================================
+   Content pages: Szabályok, Rólunk, 404, error page.
+   Every class is prefixed "cp-" (all CSS is global).
+   Layout reacts to the page's own width (container "cp"), not the viewport,
+   so it works whatever the app shell puts next to it.
+   ========================================================= */
+
+.cp-page {
+  container: cp / inline-size;
+  width: 100%;
+  padding: clamp(24px, 4vw, 48px) 16px 72px;
+}
+@media (min-width: 760px) { .cp-page { padding-inline: 32px; } }
+
+/* long-form text column */
+.cp-prose { max-width: 760px; margin-inline: auto; font-size: 16px; line-height: 1.65; }
+.cp-prose strong { font-weight: 650; }
+
+/* ---------- page hero ---------- */
+.cp-hero { display: grid; gap: 12px; }
+.cp-hero h1 { font-size: clamp(36px, 6vw, 50px); letter-spacing: -.02em; }
+.cp-hero .eyebrow { color: var(--accent); }
+.cp-lead { font-size: 17px; line-height: 1.55; color: var(--ink-2); max-width: 58ch; }
+@container cp (min-width: 640px) { .cp-lead { font-size: 18px; } }
+
+.cp-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.cp-facts li {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 12px; border-radius: var(--r-pill);
+  background: var(--surface); border: 1px solid var(--line);
+  font-size: 13px; font-weight: 600; color: var(--ink-2);
+}
+.cp-facts svg { color: var(--accent); flex: none; }
+
+/* ---------- sections ---------- */
+.cp-section {
+  display: grid; gap: 14px;
+  margin-top: 40px; padding-top: 36px; border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
+.cp-section > h2 { font-size: 26px; }
+.cp-section h2:focus:not(:focus-visible) { box-shadow: none; }
+.cp-section h3 { font-size: 18px; }
+.cp-note { font-size: 15px; color: var(--ink-2); }
+
+/* ---------- callouts ---------- */
+.cp-callout {
+  display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start;
+  padding: 18px 20px; border-radius: var(--r);
+  background: var(--surface-2); border: 1px solid var(--line);
+}
+.cp-callout-icon {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--line-strong); color: var(--accent);
+}
+.cp-callout h3 { font-family: var(--font-ui); font-size: 15px; font-weight: 700; margin-bottom: 4px; letter-spacing: 0; }
+.cp-callout p { font-size: 15px; line-height: 1.6; }
+
+.cp-goal {
+  padding: 22px 24px; border-radius: var(--r-lg);
+  background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  display: grid; gap: 6px;
+}
+.cp-goal-big { font-family: var(--font-display); font-size: clamp(21px, 3.4vw, 25px); font-weight: 600; line-height: 1.3; }
+
+/* ---------- setup tiles ---------- */
+.cp-tiles { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.cp-tile {
+  display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: center;
+  padding: 12px 16px; border-radius: var(--r);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1);
+}
+.cp-tile-fig {
+  display: grid; place-items: center; height: 56px;
+  font-family: var(--font-display); font-size: 40px; font-weight: 700; line-height: 1; color: var(--accent);
+}
+.cp-tile p { font-size: 15px; line-height: 1.55; }
+.cp-stack { --cw: 30px; --ch: 45px; position: relative; width: 44px; height: 54px; }
+.cp-stack > span { position: absolute; }
+.cp-stack > :nth-child(1) { left: 0; top: 6px; rotate: -8deg; }
+.cp-stack > :nth-child(2) { left: 7px; top: 3px; rotate: -2deg; }
+.cp-stack > :nth-child(3) { left: 14px; top: 0; rotate: 5deg; }
+
+@container cp (min-width: 640px) {
+  .cp-tiles { grid-template-columns: repeat(3, 1fr); }
+  .cp-tile { grid-template-columns: 1fr; align-items: start; align-content: start; gap: 10px; padding: 16px 18px; }
+  .cp-tile-fig { justify-content: start; height: 64px; font-size: 44px; }
+}
+
+/* ---------- a round: numbered steps ---------- */
+.cp-steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.cp-steps li {
+  position: relative; counter-increment: step;
+  display: grid; grid-template-columns: 32px 1fr; gap: 14px; padding-bottom: 16px;
+}
+.cp-steps li:last-child { padding-bottom: 0; }
+.cp-steps li::before {
+  content: counter(step);
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink);
+  font: 700 15px/1 var(--font-display);
+  position: relative; z-index: 1;
+}
+/* thin line joining the numbers */
+.cp-steps li:not(:last-child)::after {
+  content: ''; position: absolute; left: 15px; top: 32px; bottom: 0;
+  width: 2px; background: var(--line-strong);
+}
+.cp-steps li > span { padding-top: 3px; }
+
+/* ---------- taking a row ---------- */
+.cp-cases { display: grid; gap: 12px; }
+.cp-case {
+  display: grid; gap: 6px; align-content: start;
+  padding: 18px 20px; border-radius: var(--r);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1);
+}
+.cp-case .eyebrow { color: var(--accent); }
+.cp-case p { font-size: 15px; line-height: 1.6; }
+@container cp (min-width: 640px) { .cp-cases { grid-template-columns: 1fr 1fr; } }
+
+.cp-example {
+  --cw: 38px; --ch: 57px;
+  margin: 0; padding: 18px 16px; border-radius: var(--r);
+  background: var(--surface-2); border: 1px dashed var(--line-strong);
+  display: grid; gap: 14px; justify-items: center;
+}
+.cp-example-row { display: flex; align-items: center; gap: 8px; }
+.cp-example-cards { display: flex; gap: 3px; }
+.cp-example-arrow { color: var(--accent); flex: none; }
+.cp-example-new { translate: 0 -6px; }
+.cp-example figcaption { font-size: 14px; line-height: 1.55; color: var(--ink-2); text-align: center; max-width: 52ch; }
+@container cp (min-width: 640px) {
+  .cp-example { --cw: 52px; --ch: 78px; padding: 22px 24px; }
+  .cp-example-cards { gap: 5px; }
+  .cp-example-row { gap: 12px; }
+}
+
+/* ---------- skulls ---------- */
+.cp-skulls {
+  display: grid; gap: 20px; justify-items: center;
+  padding: 20px; border-radius: var(--r-lg);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1);
+}
+.cp-skull-cards {
+  --cw: 56px; --ch: 84px;
+  display: grid; grid-template-columns: repeat(3, var(--cw)); gap: 12px 10px;
+}
+.cp-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.cp-table th {
+  padding: 0 14px 8px; text-align: left;
+  font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2);
+  border-bottom: 1px solid var(--line-strong);
+}
+.cp-table td { padding: 9px 14px; border-bottom: 1px solid var(--line); }
+.cp-table tbody tr:last-child td { border-bottom: 0; }
+.cp-table tbody tr:nth-child(even) td { background: var(--surface-2); }
+.cp-table th:last-child, .cp-table td:last-child { text-align: right; }
+.cp-table td:last-child { font: 700 17px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+@container cp (min-width: 640px) {
+  .cp-skulls { grid-template-columns: auto 1fr; align-items: center; gap: 32px; padding: 24px 28px; }
+  .cp-skull-cards { --cw: 64px; --ch: 96px; }
+}
+
+/* ---------- FAQ ---------- */
+.cp-faq {
+  border-radius: var(--r-lg); overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1);
+}
+.cp-faq details + details { border-top: 1px solid var(--line); }
+.cp-faq summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  min-height: 54px; padding: 12px 18px;
+  font-weight: 600; cursor: pointer; list-style: none;
+}
+.cp-faq summary::-webkit-details-marker { display: none; }
+.cp-faq summary:hover { background: var(--surface-2); }
+.cp-faq summary:focus-visible { box-shadow: inset var(--focus-ring); }
+.cp-chev { flex: none; color: var(--ink-2); transition: rotate .2s ease; }
+.cp-faq details[open] .cp-chev { rotate: 180deg; color: var(--accent); }
+.cp-faq details p { padding: 0 18px 16px; font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 62ch; }
+
+/* ---------- closing call to action ---------- */
+.cp-cta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px;
+  margin-top: 48px; padding: 22px 24px; border-radius: var(--r-lg);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1);
+}
+.cp-cta h2 { font-size: 22px; margin-bottom: 4px; }
+.cp-cta p { font-size: 15px; color: var(--ink-2); }
+.cp-cta > div { flex: 1 1 260px; }
+@container cp (max-width: 520px) { .cp-cta .btn { width: 100%; } }
+
+/* button rows */
+.cp-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@container cp (max-width: 520px) { .cp-actions .btn { flex: 1 1 100%; } }
+
+/* ---------- rules: table of contents (wide screens) ---------- */
+.cp-rules-layout { display: block; }
+.cp-toc { display: none; }
+@container cp (min-width: 1060px) {
+  .cp-rules-layout {
+    display: grid; grid-template-columns: 196px minmax(0, 760px); gap: 56px; justify-content: center;
+  }
+  .cp-rules-layout .cp-prose { margin-inline: 0; }
+  .cp-toc {
+    display: block; position: sticky; top: calc(var(--header-h) + 24px); align-self: start;
+    padding-top: 8px;
+  }
+}
+.cp-toc .eyebrow { margin: 0 0 10px 14px; }
+.cp-toc ol { margin: 0; padding: 0; list-style: none; border-left: 2px solid var(--line); }
+.cp-toc a {
+  display: block; margin-left: -2px; padding: 6px 12px;
+  border-left: 2px solid transparent; border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 14px; font-weight: 500; color: var(--ink-2); text-decoration: none;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.cp-toc a:hover { color: var(--ink); background: var(--surface-2); }
+.cp-toc a[aria-current="true"] { color: var(--ink); font-weight: 600; border-left-color: var(--accent); }
+
+/* ---------- about ---------- */
+.cp-about-hero { display: grid; gap: 28px; align-items: center; }
+.cp-about-fan { display: grid; place-items: center; min-height: 140px; order: -1; }
+@container cp (min-width: 640px) {
+  .cp-about-hero { grid-template-columns: 1fr auto; gap: 40px; }
+  .cp-about-fan { order: 0; min-width: 200px; padding-top: 12px; }
+}
+
+.cp-features { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.cp-feature {
+  display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: center;
+  padding: 16px 18px; border-radius: var(--r);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1);
+}
+.cp-feature h3 { margin-bottom: 4px; }
+.cp-feature p { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.cp-feature-fig { display: grid; place-items: center; height: 84px; }
+.cp-feature-fig .avatar { margin-top: 18px; } /* room for the headwear */
+.cp-feature-cards { --cw: 34px; --ch: 51px; display: flex; }
+.cp-feature-cards > :first-child { rotate: -9deg; translate: 3px 2px; }
+.cp-feature-cards > :last-child { rotate: 7deg; translate: -1px 0; }
+@container cp (min-width: 640px) {
+  .cp-features { grid-template-columns: repeat(3, 1fr); }
+  .cp-feature { grid-template-columns: 1fr; align-items: start; align-content: start; gap: 12px; padding: 18px 20px 20px; }
+  .cp-feature-fig { justify-content: start; height: 92px; }
+  .cp-feature-cards { --cw: 44px; --ch: 66px; }
+}
+
+/* the little chat mock in the "Csevegés" tile */
+.cp-chat-mock {
+  display: grid; gap: 4px; width: 92px; padding: 6px; border-radius: 10px;
+  background: var(--chat-bg); color: var(--chat-ink); font-size: 10px; line-height: 1.3;
+}
+.cp-chat-mock span { display: block; padding: 3px 6px; border-radius: 6px; background: var(--chat-msg); }
+.cp-chat-mock b { color: var(--chat-name); font-weight: 700; }
+@container cp (min-width: 640px) { .cp-chat-mock { width: 150px; font-size: 12px; padding: 8px; } }
+
+.cp-signoff { font-family: var(--font-display); font-size: 20px; font-style: italic; font-weight: 500; color: var(--ink-2); }
+
+/* ---------- 404 and error ---------- */
+.cp-center {
+  display: grid; justify-items: center; align-content: center; gap: 14px;
+  min-height: min(72vh, 640px); max-width: 520px; margin-inline: auto; text-align: center;
+}
+.cp-center h1 { font-size: clamp(28px, 5vw, 36px); }
+.cp-center p { color: var(--ink-2); max-width: 42ch; }
+.cp-center .cp-actions { justify-content: center; margin-top: 8px; }
+
+.cp-code {
+  --cw: 58px; --ch: 87px;
+  display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 6px;
+  font: 800 96px/1 var(--font-display); color: var(--accent); letter-spacing: -.03em;
+  font-variation-settings: 'opsz' 36; /* sturdier strokes than the huge display cut */
+}
+.cp-code-card { display: inline-flex; rotate: -9deg; animation: cp-wobble 4s ease-in-out infinite; }
+@container cp (min-width: 640px) { .cp-code { --cw: 72px; --ch: 108px; font-size: 128px; gap: 14px; } }
+@keyframes cp-wobble { 50% { rotate: 6deg; translate: 0 -4px; } }
+
+.cp-standalone {
+  container: cp / inline-size;
+  min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px;
+  background: radial-gradient(ellipse at 50% 20%, var(--surface), var(--bg) 70%);
+}
+.cp-error { width: min(500px, 100%); padding: 32px 28px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+.cp-error h1 { font-size: clamp(26px, 5vw, 32px); }
+.cp-error p { color: var(--ink-2); max-width: 40ch; }
+.cp-error .cp-actions { justify-content: center; margin-top: 8px; width: 100%; }
+.cp-error .eyebrow { color: var(--accent); }
+.cp-dizzy { width: 104px; height: 104px; margin-bottom: 4px; animation: cp-dizzy 3.2s ease-in-out infinite; }
+.cp-dizzy-ink { stroke: var(--ink); }
+@keyframes cp-dizzy { 25% { rotate: -8deg; } 75% { rotate: 8deg; } }
+
+.cp-detail { width: 100%; margin-top: 4px; text-align: left; font-size: 13px; }
+.cp-detail summary { cursor: pointer; color: var(--ink-2); font-weight: 600; width: max-content; margin-inline: auto; padding: 4px 8px; border-radius: var(--r-sm); }
+.cp-detail code {
+  display: block; margin-top: 8px; padding: 10px 12px; max-height: 160px; overflow: auto;
+  font: 12px/1.5 ui-monospace, 'Cascadia Code', Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--ink);
+}

@@ -1,0 +1,125 @@
+/* =========================================================
+   Leaderboard: shared bits (rank medals, "te" tag) + the full page (pages/LeaderboardPage.tsx)
+   ========================================================= */
+
+/* place number; 1-3 are medals */
+.rank {
+  --rank-1: var(--surface-2); --rank-2: var(--surface-2); --rank-edge: transparent;
+  display: inline-grid; place-items: center; flex: none;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, var(--rank-1), var(--rank-2));
+  border: 1px solid var(--rank-edge);
+  color: var(--ink-2);
+  font: 700 13px/1 var(--font-ui); font-variant-numeric: tabular-nums;
+}
+.rank-1, .rank-2, .rank-3 {
+  font-family: var(--font-display); font-size: 15px; color: var(--ink);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .55) inset, 0 1px 3px rgba(42, 23, 12, .2);
+}
+.rank-1 { --rank-1: var(--gold-1); --rank-2: var(--gold-2); --rank-edge: var(--gold-edge); }
+.rank-2 { --rank-1: #f3f2ef; --rank-2: #c9c7c2; --rank-edge: #9c9a94; }
+.rank-3 { --rank-1: #f2cfae; --rank-2: #cf9466; --rank-edge: #9d6339; }
+
+.lb-you {
+  display: inline-flex; align-items: center; flex: none;
+  margin-left: 8px; padding: 1px 7px; border-radius: var(--r-pill);
+  background: var(--accent); color: var(--accent-ink);
+  font: 700 10px/1.4 var(--font-ui); letter-spacing: .06em; text-transform: uppercase;
+  vertical-align: 2px;
+}
+
+/* ---------- full page ---------- */
+.lbp {
+  width: min(820px, 100%);
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  display: flex; flex-direction: column; gap: 18px;
+}
+.lbp-back {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 10px 6px 6px; margin-left: -6px; border-radius: var(--r-sm);
+  color: var(--ink-2); font-weight: 600; font-size: 14px; text-decoration: none;
+}
+.lbp-back:hover { color: var(--ink); background: var(--surface-2); }
+.lbp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.lbp-head .eyebrow { margin-bottom: 4px; }
+
+/* "A helyezésed" summary: a button that jumps to your row */
+.lbp-me {
+  display: flex; align-items: center; gap: 16px;
+  width: 100%; padding: 16px 18px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  border-radius: var(--r-lg);
+  background: linear-gradient(100deg, var(--accent-soft), var(--surface) 70%);
+  color: var(--ink); text-align: left; cursor: pointer;
+  box-shadow: var(--shadow-1);
+  transition: box-shadow .15s, border-color .15s;
+}
+.lbp-me:hover { border-color: var(--accent); box-shadow: var(--shadow-2); }
+.lbp-me-avatar { display: inline-flex; margin-top: 10px; }
+.lbp-me-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lbp-me-label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.lbp-me-rank { font-family: var(--font-display); font-size: 18px; }
+.lbp-me-rank strong { font-size: 30px; line-height: 1; }
+.lbp-me-points { margin-left: auto; color: var(--ink-2); font-size: 14px; white-space: nowrap; }
+.lbp-me-points strong { font-family: var(--font-display); font-size: 20px; color: var(--ink); margin-right: 2px; }
+.lbp-me-go {
+  display: grid; place-items: center; flex: none;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--line-strong); color: var(--accent);
+}
+
+.lbp-card { padding: 6px 0 8px; }
+
+/* table */
+.lbt { width: 100%; border-collapse: separate; border-spacing: 0; }
+.lbt th {
+  position: sticky; top: var(--header-h); z-index: 1;
+  padding: 12px 12px 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink-2); text-align: left;
+}
+.lbt th:first-child { border-top-left-radius: var(--r-lg); }
+.lbt th:last-child { border-top-right-radius: var(--r-lg); }
+.lbt td { padding: 7px 12px; border-bottom: 1px solid var(--surface-2); vertical-align: middle; }
+.lbt tbody tr:last-child td { border-bottom: 0; }
+.lbt tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+.lbt .lbt-rank { width: 64px; padding-left: 20px; }
+.lbt .lbt-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lbt td.lbt-num { color: var(--ink-2); }
+.lbt td.lbt-points { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--ink); }
+.lbt th:last-child, .lbt td:last-child { padding-right: 22px; }
+
+.lbt-player { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.lbt-avatar { display: inline-flex; margin-top: 6px; }
+.lbt-who { display: flex; flex-direction: column; min-width: 0; }
+.lbt-name { font-weight: 600; white-space: nowrap; }
+.lbt-sub { display: none; font-size: 12px; color: var(--ink-2); }
+
+.lbt tr.is-me { background: var(--accent-soft); }
+.lbt tr.is-me td { border-bottom-color: transparent; }
+.lbt tr.is-me td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
+.lbt tr.is-me:hover { background: var(--accent-soft); }
+.lbt tr.is-me { outline: none; }
+.lbt tr.is-me:focus-visible td { box-shadow: inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent); }
+.lbt tr.is-me:focus-visible td:first-child { box-shadow: inset 4px 0 0 var(--accent), inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent); }
+.lbt tr.flash-0, .lbt tr.flash-1 { animation: lb-flash-a 1.2s ease-out; }
+.lbt tr.flash-1 { animation-name: lb-flash-b; }
+@keyframes lb-flash-a { 0%, 40% { background: color-mix(in srgb, var(--primary-1) 70%, var(--accent-soft)); } }
+@keyframes lb-flash-b { 0%, 40% { background: color-mix(in srgb, var(--primary-1) 70%, var(--accent-soft)); } }
+
+@media (max-width: 639.98px) {
+  .lbp { padding: 16px 16px 40px; gap: 14px; }
+  .lbt .lbt-wide { display: none; }
+  .lbt-sub { display: block; }
+  .lbt .lbt-rank { width: 48px; padding-left: 12px; padding-right: 4px; }
+  .lbt td, .lbt th { padding-left: 8px; padding-right: 8px; }
+  .lbt th:last-child, .lbt td:last-child { padding-right: 14px; }
+  .lbt-name { white-space: normal; overflow-wrap: anywhere; }
+  .lbp-me { gap: 12px; padding: 14px; }
+  .lbp-me-go { display: none; }
+  .lbp-me-rank strong { font-size: 26px; }
+}

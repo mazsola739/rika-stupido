@@ -1,0 +1,245 @@
+/* =========================================================
+   Rika Stupido — design foundation
+   Colours grow out of the Stupido card: parchment surfaces, the card's own ink-brown text,
+   espresso chrome and chat, an ochre accent from the card back's burnt corners, a peach
+   primary action, card-back gold, and the felt green for "on / ok".
+   Page and component styles live next to them (styles/<area>.css, imported by the component).
+   ========================================================= */
+
+:root {
+  /* surfaces */
+  --bg: #f1e9da;            /* app background: light parchment */
+  --bg-2: #e6dac6;          /* sunken areas, tracks, segmented control */
+  --surface: #fcf8f1;       /* cards, panels */
+  --surface-2: #f4ede1;     /* inset tiles, zebra rows, hover */
+  --line: #ddd0ba;          /* borders, dividers */
+  --line-strong: #cfbfa5;
+  --field: #fffdf9;         /* inputs */
+  --field-edge: #96846e;
+
+  /* text */
+  --ink: #2a170c;           /* the card's number ink */
+  --ink-2: #66574b;         /* secondary text (AA on surface and surface-2) */
+
+  /* espresso chrome: header, chat column, inactive things on dark */
+  --chrome: #2f2722;
+  --chrome-2: #3f352e;
+  --chrome-3: #4f443b;
+  --chrome-ink: #f1e8d9;
+  --chrome-ink-2: #b5a593;
+
+  /* accent: ochre from the card back's corners (links, active nav, focus, selection) */
+  --accent: #9e5822;
+  --accent-2: #874a1c;
+  --accent-ink: #fbf3e6;    /* text on accent */
+  --accent-soft: #f3e0c8;   /* accent tint background */
+
+  /* primary action: peach (stays apart from the card colour) */
+  --primary-1: #f0b98e;
+  --primary-2: #e09a6b;
+  --primary-edge: #b9764a;
+  --primary-ink: #2a170c;
+
+  /* card-back gold: round icon buttons, highlights */
+  --gold-1: #f4dcaa;
+  --gold-2: #ddb06b;
+  --gold-edge: #a6783b;
+
+  /* status */
+  --ok: #3f7458;            /* felt green: switches on, "free", ready */
+  --ok-soft: #dce3cf;
+  --warn-soft: #f3e3bf;
+  --danger: #9b1a2c;        /* errors, minus points */
+  --danger-soft: #f6dcd8;
+
+  /* chat (espresso) */
+  --chat-bg: #2f2722;
+  --chat-msg: #3f352e;
+  --chat-ink: #f1e8d9;
+  --chat-ink-2: #b5a593;
+  --chat-name: #e9b56f;
+
+  /* game */
+  --felt-1: #2f6f4f;
+  --felt-2: #1f4f38;
+  --wood-1: #6e4429;
+  --wood-2: #4a2c18;
+  --card-1: #fbe9c8;        /* card face: parchment, centre -> edge */
+  --card-2: #f1d39f;
+  --card-edge: #c99a5c;
+  --card-ink: #2a160b;
+  --skull-ink: #1d130c;
+  --target: #ffd84a;        /* "you can put it here" yellow */
+
+  /* shape and depth */
+  --r-sm: 8px;
+  --r: 12px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(42, 23, 12, .08), 0 2px 8px rgba(42, 23, 12, .06);
+  --shadow-2: 0 10px 28px rgba(42, 23, 12, .14), 0 2px 6px rgba(42, 23, 12, .08);
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 38%, transparent);
+
+  /* type */
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+
+  /* layout */
+  --bar-h: 60px;            /* the espresso header bar */
+  --uc-h: 28px;             /* the "under construction" band above it */
+  --header-h: calc(var(--bar-h) + var(--uc-h));
+  --gutter: 20px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.5 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; margin: 0; letter-spacing: -.01em; }
+h1 { font-size: 30px; }
+h2 { font-size: 22px; }
+h3 { font-size: 17px; }
+p { margin: 0; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--accent-2); }
+button, input, textarea, select { font: inherit; color: inherit; }
+img, svg { display: block; }
+:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+::selection { background: var(--accent-soft); }
+
+/* scrollbars */
+* { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.muted { color: var(--ink-2); }
+.eyebrow {
+  font-family: var(--font-ui); font-size: 12px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
+}
+.page-placeholder { padding: 40px; color: var(--ink-2); }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 0 18px;
+  border: 1px solid transparent; border-radius: 10px;
+  font-weight: 600; font-size: 15px; line-height: 1; white-space: nowrap;
+  text-decoration: none; cursor: pointer; user-select: none;
+  transition: background .15s, border-color .15s, box-shadow .15s, filter .15s, transform .05s;
+}
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { cursor: not-allowed; opacity: .5; }
+.btn-primary {
+  background: linear-gradient(var(--primary-1), var(--primary-2));
+  border-color: var(--primary-edge); color: var(--primary-ink);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .45) inset, 0 2px 6px rgba(120, 60, 20, .18);
+}
+.btn-primary:hover:not(:disabled) { filter: brightness(1.04) saturate(1.05); color: var(--primary-ink); }
+.btn-accent { background: var(--accent); color: var(--accent-ink); }
+.btn-accent:hover:not(:disabled) { background: var(--accent-2); color: var(--accent-ink); }
+.btn-secondary { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+.btn-secondary:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); }
+.btn-ghost { background: transparent; color: var(--ink-2); }
+.btn-ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover:not(:disabled) { filter: brightness(1.08); color: #fff; }
+.btn-lg { min-height: 52px; padding: 0 28px; font-size: 17px; border-radius: 14px; }
+.btn-sm { min-height: 32px; padding: 0 12px; font-size: 13px; border-radius: 8px; }
+.btn-block { width: 100%; }
+
+/* round gold icon button */
+.icon-btn {
+  display: inline-grid; place-items: center; flex: none;
+  width: 40px; height: 40px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--gold-edge);
+  background: radial-gradient(circle at 50% 35%, var(--gold-1), var(--gold-2));
+  color: var(--ink); font-size: 17px; cursor: pointer;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 2px 5px rgba(0, 0, 0, .18);
+}
+.icon-btn:hover { filter: brightness(1.05); }
+
+/* ---------- form fields ---------- */
+.field { display: grid; gap: 6px; }
+.field-label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.input {
+  width: 100%; min-height: 44px; padding: 10px 14px;
+  background: var(--field); color: var(--ink);
+  border: 1px solid var(--field-edge); border-radius: 10px;
+  font-size: 15px; outline: none; resize: vertical;
+  transition: border-color .15s, box-shadow .15s;
+}
+.input::placeholder { color: color-mix(in srgb, var(--ink-2) 75%, transparent); }
+.input:focus { border-color: var(--accent); box-shadow: var(--focus-ring); }
+.input[aria-invalid="true"] { border-color: var(--danger); }
+.input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 25%, transparent); }
+.field-help { font-size: 13px; color: var(--ink-2); }
+.field-error { font-size: 13px; font-weight: 500; color: var(--danger); }
+.field-ok { font-size: 13px; font-weight: 500; color: var(--ok); }
+
+/* ---------- cards ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  padding: 20px;
+}
+.card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.card-head h2 { font-size: 20px; }
+
+/* segmented control (e.g. Napi / Heti / Összes) */
+.seg {
+  display: inline-flex; padding: 3px; gap: 2px;
+  background: var(--bg-2); border-radius: var(--r-pill);
+}
+.seg > button {
+  min-height: 30px; padding: 0 14px; border: 0; border-radius: var(--r-pill);
+  background: transparent; color: var(--ink-2); font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.seg > button:hover { color: var(--ink); }
+.seg > button[aria-selected="true"], .seg > button[aria-pressed="true"] {
+  background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1);
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: var(--r-pill);
+  background: var(--surface-2); color: var(--ink-2); font-size: 12px; font-weight: 600;
+}
+
+/* ---------- dialogs ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-items: center; padding: 20px;
+  background: rgba(28, 20, 14, .55);
+  animation: fade-in .15s ease-out;
+}
+.modal {
+  width: min(440px, 100%); max-height: calc(100dvh - 40px); overflow: auto;
+  background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-2);
+  padding: 24px;
+  animation: pop-in .18s ease-out;
+}
+.modal h2 { margin-bottom: 8px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+
+/* ---------- avatar (components/Avatar.tsx) ---------- */
+.avatar { display: inline-block; position: relative; flex: none; line-height: 0; }
+.avatar svg { overflow: visible; }
+.avatar-parts.is-dark image { filter: drop-shadow(0 0 .8px rgba(255, 255, 255, .95)) drop-shadow(0 0 .4px #fff); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

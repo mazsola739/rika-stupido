@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- card back tile: gold diamond lattice with a dot in every cell (tiles seamlessly) -->
+  <g stroke="#f4dcaa" stroke-opacity=".3" stroke-width=".7" fill="none">
+    <path d="M-2 6 10 18M6 -2 18 10M-2 10 10 -2M6 18 18 6"/>
+  </g>
+  <g fill="#f4dcaa" fill-opacity=".34">
+    <circle cx="8" cy="8" r="1.1"/>
+    <circle cx="0" cy="0" r="1.1"/>
+    <circle cx="16" cy="0" r="1.1"/>
+    <circle cx="0" cy="16" r="1.1"/>
+    <circle cx="16" cy="16" r="1.1"/>
+  </g>
+</svg>

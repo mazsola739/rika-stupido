@@ -1,0 +1,202 @@
+/* =========================================================
+   Beállítások (pages/SettingsPage.tsx)
+   (The nickname field's own styles live in nick.css.)
+   ========================================================= */
+
+.set-page {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  padding: 24px var(--gutter) 32px;
+}
+
+.set-head { display: grid; gap: 6px; margin-bottom: 20px; }
+.set-back {
+  justify-self: start;
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-left: -8px; padding: 6px 12px 6px 6px; border-radius: var(--r-sm);
+  font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink-2);
+}
+.set-back:hover { color: var(--accent); background: var(--surface-2); }
+
+.set-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 330px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* ---------- live preview ---------- */
+.card.set-preview {
+  position: sticky; top: calc(var(--header-h) + 16px);
+  display: grid; justify-items: center; text-align: center;
+  padding: 20px;
+}
+.set-stage {
+  /* --av (avatar size) and --glow (the ball's highlight colour) come from the component */
+  width: 100%;
+  display: grid;
+  grid-template-columns: 40px auto 40px;
+  grid-template-rows: calc(var(--av) * .7) var(--av) 26px; /* headwear room, face, floor */
+  justify-content: center; align-items: center;
+  column-gap: 14px;
+  isolation: isolate;
+  border-radius: var(--r);
+  background:
+    radial-gradient(ellipse 62% 52% at 50% 66%,
+      color-mix(in srgb, var(--glow) 30%, #fffaf0) 0%,
+      color-mix(in srgb, var(--glow) 10%, var(--surface-2)) 52%,
+      transparent 100%),
+    linear-gradient(var(--surface-2), var(--bg-2));
+}
+.set-figure { grid-column: 2; grid-row: 2; position: relative; line-height: 0; }
+.set-figure::after { /* soft floor shadow */
+  content: ''; position: absolute; z-index: -1;
+  left: 14%; right: 14%; bottom: -14px; height: 18px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(42, 23, 12, .26), rgba(42, 23, 12, 0));
+}
+.set-arrow { grid-row: 2; }
+.set-arrow.is-prev { grid-column: 1; }
+.set-arrow.is-next { grid-column: 3; }
+
+.set-name {
+  max-width: 100%; margin-top: 14px;
+  font-family: var(--font-display); font-size: 26px; font-weight: 700; line-height: 1.2;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.set-caption { margin-top: 2px; font-size: 14px; color: var(--ink-2); }
+.set-caption strong { color: var(--ink); font-weight: 600; }
+.set-dice { margin-top: 16px; }
+
+/* ---------- editor ---------- */
+.set-editor { display: grid; gap: 16px; min-width: 0; }
+.card.set-sec { padding: 22px 24px; }
+.set-sec-head { display: grid; gap: 4px; margin-bottom: 16px; }
+.set-sec-head p { font-size: 14px; }
+
+.seg.set-tabs { display: flex; width: 100%; max-width: 520px; }
+.seg.set-tabs > button { flex: 1 1 0; min-height: 36px; padding: 0 8px; font-size: 14px; }
+
+.set-picked { margin: 16px 0 10px; font-size: 14px; color: var(--ink-2); }
+.set-picked strong { color: var(--ink); font-weight: 600; }
+
+.set-tiles {
+  /* --ts: tile avatar size */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 8px;
+}
+/* 15 head colours: an even 5 x 3 block, as wide as the tabs above */
+.set-tiles.is-color { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 520px; }
+.set-tile {
+  position: relative;
+  display: grid; place-items: end center;
+  padding: 9px 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: var(--r);
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.set-tiles.is-hat .set-tile { padding-top: calc(var(--ts) * .8 + 6px); } /* room for the headwear */
+.set-tile:hover { background: var(--surface); border-color: var(--line-strong); }
+.set-tile[aria-checked="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  outline: 2px solid var(--accent); outline-offset: -2px;
+}
+.set-tile-check {
+  position: absolute; top: 5px; right: 5px; z-index: 1;
+  display: grid; place-items: center;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink);
+}
+
+/* ---------- chat colour ---------- */
+.set-chat {
+  display: grid; gap: 14px;
+  padding: 16px;
+  background: var(--chat-bg); color: var(--chat-ink);
+  border-radius: var(--r);
+}
+.set-chat-msgs { display: grid; gap: 8px; justify-items: start; }
+.set-msg {
+  max-width: 100%;
+  padding: 7px 12px 8px;
+  background: var(--chat-msg);
+  border-radius: 4px 12px 12px 12px;
+  font-size: 14px; line-height: 1.4;
+}
+.set-msg-from { display: block; font-size: 12px; font-weight: 700; color: var(--chat-name); overflow-wrap: anywhere; }
+.set-msg-text { color: var(--chat-ink); overflow-wrap: anywhere; }
+
+.set-swatch-row {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px;
+  padding-top: 14px; border-top: 1px solid var(--chrome-3);
+}
+.set-swatch-label { font-size: 13px; color: var(--chat-ink-2); min-width: 120px; }
+.set-swatch-label strong { color: var(--chat-ink); font-weight: 600; }
+.set-swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.set-swatch {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; padding: 0; border-radius: 50%;
+  background: var(--sw);
+  border: 2px solid rgba(0, 0, 0, .28);
+  color: var(--chat-bg);
+  cursor: pointer;
+  transition: transform .1s, box-shadow .15s;
+}
+.set-swatch:hover { transform: scale(1.08); }
+.set-swatch[aria-checked="true"] { box-shadow: 0 0 0 2px var(--chat-bg), 0 0 0 4px var(--chat-ink); }
+.set-swatch:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 5px; }
+
+/* ---------- save bar ---------- */
+.set-savebar {
+  position: sticky; bottom: 12px; z-index: 5;
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px 12px 20px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid var(--line); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-2);
+}
+.set-status {
+  flex: 1; min-width: 0;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--ink-2);
+}
+.set-status.is-dirty::before {
+  content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+}
+.set-status.is-saved { color: var(--ok); }
+.set-status.is-error { color: var(--danger); }
+
+/* ---------- phone ---------- */
+@media (max-width: 759px) {
+  .set-page { padding: 12px 16px 16px; }
+  .set-head { margin-bottom: 14px; }
+  .set-head h1 { font-size: 26px; }
+  .set-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  /* compact player card: stage on top, name and dice side by side */
+  .card.set-preview {
+    position: static; padding: 14px;
+    grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px;
+    justify-items: start; text-align: left;
+  }
+  .set-stage { grid-column: 1 / -1; }
+  .set-name { grid-column: 1; font-size: 22px; margin-top: 12px; }
+  .set-caption { grid-column: 1; }
+  .set-dice { grid-column: 2; grid-row: 2 / span 2; align-self: center; margin-top: 12px; }
+  .set-editor { gap: 14px; }
+  .card.set-sec { padding: 18px 16px; }
+  .seg.set-tabs { max-width: none; }
+  .seg.set-tabs > button { padding: 0 4px; font-size: 13px; }
+  .set-tiles { grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 6px; }
+  .set-tiles.is-color { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: none; }
+  .set-tile { padding: 5px 3px; }
+  .set-tiles.is-hat .set-tile { padding-top: calc(var(--ts) * .8 + 4px); }
+  .set-chat { padding: 14px; }
+  .set-swatches { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 4px; }
+  .set-swatch { width: 30px; height: 30px; }
+  .set-savebar { bottom: 8px; padding: 10px 10px 10px 14px; gap: 8px; }
+  .set-savebar .btn { padding: 0 14px; }
+  .set-status { font-size: 13px; }
+}
