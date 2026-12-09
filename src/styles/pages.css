@@ -256,6 +256,7 @@
 .cp-chat-mock b { color: var(--chat-name); font-weight: 700; }
 @container cp (min-width: 640px) { .cp-chat-mock { width: 150px; font-size: 12px; padding: 8px; } }
 
+.cp-support { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
 .cp-signoff { font-family: var(--font-display); font-size: 20px; font-style: italic; font-weight: 500; color: var(--ink-2); }
 
 /* ---------- 404 and error ---------- */

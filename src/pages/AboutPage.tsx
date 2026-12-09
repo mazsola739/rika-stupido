@@ -73,6 +73,10 @@ export default function AboutPage() {
             <Link to="/lobby" className="btn btn-primary btn-lg">Irány a lobbi</Link>
             <Link to="/rules" className="btn btn-secondary btn-lg">Szabályok</Link>
           </div>
+          <p className="cp-support">
+            Tetszik a játék?{' '}
+            <a href="https://mazsola739.github.io/mazsola739/support/" target="_blank" rel="noreferrer">Támogass</a>
+          </p>
         </section>
       </article>
     </div>
